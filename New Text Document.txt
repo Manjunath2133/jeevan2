@@ -1,0 +1,58 @@
+About Dataset
+EEG Eye State Detection Dataset
+Overview
+Binary classification dataset for predicting eye state (open/closed) from 14-channel EEG signals using the 10-20 electrode placement system.
+
+Dataset Details
+Total Records: 14,980 EEG samples
+Features: 14 continuous EEG channels
+Target: eyeDetection (0 = Closed Eyes, 1 = Open Eyes)
+Missing Values: None (100% complete)
+Class Distribution: Balanced (~50% each)
+Channel Specifications (10-20 EEG System)
+Prefrontal Region (Executive Function)
+Channel	Location	Region	Function
+AF3	Front-Left	Prefrontal	Focus + Decision Making
+AF4	Front-Right	Prefrontal	Focus + Decision Making
+Frontal Region (Motor & Speech)
+Channel	Location	Region	Function
+F3	Forehead-Left	Frontal	Motor Control + Speech
+F4	Forehead-Right	Frontal	Motor Control + Speech
+F7	Temple-Front-Left	Temporal	Sound Processing + Memory
+F8	Temple-Front-Right	Temporal	Sound Processing + Memory
+Central Region (Movement Control)
+Channel	Location	Region	Function
+FC5	Central-Front-Left	Central-Frontal	Motor Control Left
+FC6	Central-Front-Right	Central-Frontal	Motor Control Right
+Temporal Region (Auditory Processing)
+Channel	Location	Region	Function
+T7	Temple-Left	Temporal	Auditory Processing Left
+T8	Temple-Right	Temporal	Auditory Processing Right
+Parietal Region (Spatial Awareness)
+Channel	Location	Region	Function
+P7	Parietal-Left	Parietal	Spatial Awareness Left
+P8	Parietal-Right	Parietal	Spatial Awareness Right
+Occipital Region (Visual Processing)
+Channel	Location	Region	Function
+O1	Occipital-Left	Occipital	Visual Processing Left
+O2	Occipital-Right	Occipital	Visual Processing Right
+Target Variable
+Column	Values	Meaning
+eyeDetection	0 / 1	0 = Eyes Closed, 1 = Eyes Open
+Key Features
+✅ 14 EEG Electrode Channels - Standard 10-20 placement system
+✅ Clean Data - No missing values, ready for production
+✅ Balanced Classes - Equal distribution of eye states (~50% each)
+✅ High Temporal Resolution - Typical sampling rate 128-512 Hz
+✅ Real Experimental Data - 14,980 legitimate EEG recordings
+
+Recommended Applications
+Classification Tasks
+Binary Classification: Closed vs Open Eye Detection
+ML Models: Random Forest, XGBoost, Neural Networks, LSTM
+Frequency Features: FFT, wavelet decomposition
+BCI (Brain-Computer Interface) Applications
+Eye state monitoring for fatigue detection
+Driver drowsiness alerts
+Assistive technology interfaces
+Neurofeedback systems

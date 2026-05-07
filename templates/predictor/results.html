@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Prediction Results - EEG Analyzer{% endblock %}
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto;">
+    <div class="glass-card result-card">
+        <h2 style="margin-bottom: 0.5rem;">Analysis Complete</h2>
+        <p style="color: var(--text-muted);">The prediction from our best-performing model ({{ best_algo }}) is:</p>
+        
+        <div class="result-val">{{ top_prediction }}</div>
+        
+        <p style="font-size: 1.2rem;">Eye State: <span style="color: var(--primary); font-weight: 600;">{{ top_prediction|upper }}</span></p>
+        
+        <div style="margin-top: 3rem; display: flex; justify-content: center; gap: 2rem;">
+            <a href="{% url 'dashboard' %}" class="btn btn-outline">New Analysis</a>
+            <button onclick="window.print()" class="btn btn-primary">Download Report</button>
+        </div>
+    </div>
+
+    <div class="glass-card">
+        <h3>Multi-Algorithm Consensus</h3>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Comparison of predictions across all trained classification models.</p>
+        
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Model</th>
+                    <th>Prediction</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in predictions %}
+                <tr>
+                    <td>{{ item.name }}</td>
+                    <td>
+                        <span class="badge {% if item.pred == 'Open' %}badge-best{% else %}badge-success{% endif %}">
+                            {{ item.pred }}
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

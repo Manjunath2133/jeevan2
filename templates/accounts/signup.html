@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="max-width: 450px; margin: 4rem auto;">
+    <div class="glass-card">
+        <h2 style="text-align: center;">Create Account</h2>
+        <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem;">Join the EEG analysis platform</p>
+        
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="form-group">
+                    <label>{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <small style="color: var(--accent);">{{ field.errors|first }}</small>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Create Account</button>
+        </form>
+        
+        <p style="text-align: center; margin-top: 2rem; color: var(--text-muted);">
+            Already have an account? <a href="{% url 'login' %}" style="color: var(--primary); text-decoration: none;">Sign In</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

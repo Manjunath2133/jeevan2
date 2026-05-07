@@ -1,0 +1,197 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - EEG Analyzer{% endblock %}
+{% block content %}
+<div class="grid" style="grid-template-columns: 2fr 1fr;">
+    <div>
+        <div class="glass-card">
+            <h2>Diagnostic Input Form</h2>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">Please enter all parameters for accurate classification.</p>
+            
+            <form action="{% url 'predict' %}" method="post">
+                {% csrf_token %}
+                
+                <h4 class="section-title">1. EEG Channel Data (10-20 System)</h4>
+                <div class="input-grid">
+                    <div class="form-group"><label>AF3</label><input type="number" step="any" name="AF3" value="4329" required></div>
+                    <div class="form-group"><label>AF4</label><input type="number" step="any" name="AF4" value="4393" required></div>
+                    <div class="form-group"><label>F3</label><input type="number" step="any" name="F3" value="4289" required></div>
+                    <div class="form-group"><label>F4</label><input type="number" step="any" name="F4" value="4280" required></div>
+                    <div class="form-group"><label>F7</label><input type="number" step="any" name="F7" value="4009" required></div>
+                    <div class="form-group"><label>F8</label><input type="number" step="any" name="F8" value="4635" required></div>
+                    <div class="form-group"><label>FC5</label><input type="number" step="any" name="FC5" value="4148" required></div>
+                    <div class="form-group"><label>FC6</label><input type="number" step="any" name="FC6" value="4211" required></div>
+                    <div class="form-group"><label>T7</label><input type="number" step="any" name="T7" value="4350" required></div>
+                    <div class="form-group"><label>T8</label><input type="number" step="any" name="T8" value="4238" required></div>
+                    <div class="form-group"><label>P7</label><input type="number" step="any" name="P7" value="4586" required></div>
+                    <div class="form-group"><label>P8</label><input type="number" step="any" name="P8" value="4222" required></div>
+                    <div class="form-group"><label>O1</label><input type="number" step="any" name="O1" value="4096" required></div>
+                    <div class="form-group"><label>O2</label><input type="number" step="any" name="O2" value="4641" required></div>
+                </div>
+
+                <h4 class="section-title">2. Demographic & Lifestyle</h4>
+                <div class="grid" style="grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" name="Age" min="1" max="120" value="25" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <select name="Gender">
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Income Level</label>
+                        <select name="Income_Level">
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Diet Type</label>
+                        <select name="Diet_Type">
+                            <option value="Vegetarian">Vegetarian</option>
+                            <option value="Non-Vegetarian">Non-Vegetarian</option>
+                            <option value="Vegan">Vegan</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Sunlight Exposure</label>
+                        <select name="Sunlight_Exposure">
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Physical Activity</label>
+                        <select name="Physical_Activity">
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+                </div>
+
+                <h4 class="section-title">3. Dietary & Clinical Symptoms</h4>
+                <div class="grid" style="grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+                    <div class="form-group">
+                        <label>Vitamin Intake</label>
+                        <select name="Vitamin_Intake">
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Mineral Intake</label>
+                        <select name="Mineral_Intake">
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Food Patterns</label>
+                        <select name="Food_Patterns">
+                            <option value="Regular">Regular</option>
+                            <option value="Irregular">Irregular</option>
+                            <option value="Healthy">Healthy</option>
+                            <option value="Junk-Heavy">Junk-Heavy</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem;">
+                    <label style="display: flex; align-items: center; cursor: pointer;">
+                        <input type="checkbox" name="Fatigue" value="1" style="width: auto; margin-right: 10px;"> Fatigue
+                    </label>
+                    <label style="display: flex; align-items: center; cursor: pointer;">
+                        <input type="checkbox" name="Weakness" value="1" style="width: auto; margin-right: 10px;"> Weakness
+                    </label>
+                    <label style="display: flex; align-items: center; cursor: pointer;">
+                        <input type="checkbox" name="Bone_Pain" value="1" style="width: auto; margin-right: 10px;"> Bone Pain
+                    </label>
+                    <label style="display: flex; align-items: center; cursor: pointer;">
+                        <input type="checkbox" name="Vision_Problems" value="1" style="width: auto; margin-right: 10px;"> Vision Problems
+                    </label>
+                    <label style="display: flex; align-items: center; cursor: pointer;">
+                        <input type="checkbox" name="Gum_Bleeding" value="1" style="width: auto; margin-right: 10px;"> Gum Bleeding
+                    </label>
+                    <label style="display: flex; align-items: center; cursor: pointer;">
+                        <input type="checkbox" name="Skin_Issues" value="1" style="width: auto; margin-right: 10px;"> Skin Issues
+                    </label>
+                </div>
+
+                <h4 class="section-title">4. Laboratory Values</h4>
+                <div class="grid" style="grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+                    <div class="form-group">
+                        <label>Hemoglobin (g/dL)</label>
+                        <input type="number" step="any" name="Hemoglobin" value="14.0" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Calcium (mg/dL)</label>
+                        <input type="number" step="any" name="Calcium_Levels" value="9.5" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Vitamin A (µg/dL)</label>
+                        <input type="number" step="any" name="Vitamin_A" value="40" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Vitamin B (pg/mL)</label>
+                        <input type="number" step="any" name="Vitamin_B" value="500" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Vitamin C (mg/dL)</label>
+                        <input type="number" step="any" name="Vitamin_C" value="1.2" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Vitamin D (ng/mL)</label>
+                        <input type="number" step="any" name="Vitamin_D" value="50" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1.25rem; font-size: 1.1rem; margin-top: 2rem;">Run Multi-Algorithm Prediction</button>
+            </form>
+        </div>
+    </div>
+
+    <div>
+        <div class="glass-card">
+            <h3>Algorithm Performance</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Model accuracy based on test dataset (14,980 samples).</p>
+            
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Algorithm</th>
+                        <th>Accuracy</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for name, acc in metrics.items %}
+                    <tr>
+                        <td>{{ name }}</td>
+                        <td>
+                            {{ acc|floatformat:4 }}
+                            {% if name == best_algo %}
+                            <span class="badge badge-best">Best</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            
+            <div style="margin-top: 2rem; padding: 1rem; background: rgba(0, 242, 254, 0.1); border-radius: 0.5rem; border: 1px solid var(--primary);">
+                <small style="color: var(--primary); font-weight: 600; text-transform: uppercase;">Top Performer</small>
+                <h4 style="margin: 0.5rem 0;">{{ best_algo }}</h4>
+                <p style="font-size: 0.8rem; color: var(--text-muted);">Recommended for clinical decision support based on current data patterns.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

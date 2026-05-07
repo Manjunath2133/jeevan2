@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="hero">
+    <h1>Analyze Brain Activity with <span style="color: var(--primary)">Precision</span></h1>
+    <p>A sophisticated EEG Eye State Classification system powered by advanced machine learning algorithms. Register now to access the diagnostic dashboard.</p>
+    <div style="margin-top: 2rem;">
+        <a href="{% url 'signup' %}" class="btn btn-primary" style="font-size: 1.1rem; padding: 1rem 2rem;">Start Analyzing</a>
+        <a href="{% url 'login' %}" class="btn btn-outline" style="margin-left: 1rem; font-size: 1.1rem; padding: 1rem 2rem;">Sign In</a>
+    </div>
+</div>
+
+<div class="grid" style="margin-top: 4rem;">
+    <div class="glass-card">
+        <h3 style="color: var(--primary)">14 Channel EEG</h3>
+        <p style="color: var(--text-muted)">Utilizes the standard 10-20 electrode system for high-fidelity brain signal capture.</p>
+    </div>
+    <div class="glass-card">
+        <h3 style="color: var(--primary)">ML Comparison</h3>
+        <p style="color: var(--text-muted)">Compare performance across Random Forest, SVM, KNN, and Logistic Regression in real-time.</p>
+    </div>
+    <div class="glass-card">
+        <h3 style="color: var(--primary)">Clinical Insights</h3>
+        <p style="color: var(--text-muted)">Integrates demographic and clinical symptoms for a holistic health assessment.</p>
+    </div>
+</div>
+{% endblock %}
